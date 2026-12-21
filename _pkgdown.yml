@@ -1,0 +1,74 @@
+url: https://wtassinari.github.io/desastresR
+
+lang: en
+
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#1d3557"
+    secondary: "#e76f51"
+    base_font: {google: "Source Sans 3"}
+    heading_font: {google: "Source Sans 3"}
+    code_font: {google: "JetBrains Mono"}
+    bootswatch: flatly
+
+home:
+  links:
+    - text: S2iD (official portal)
+      href: https://s2id.mi.gov.br/paginas/relatorios/
+    - text: Brazilian Digital Atlas of Disasters
+      href: https://atlasdigital.mdr.gov.br/
+    - text: queimadasR package (same approach)
+      href: https://github.com/wtassinari/queimadasR
+
+navbar:
+  structure:
+    left:  [intro, reference, articles, news]
+    right: [search, github]
+
+reference:
+- title: Download and query
+  desc: Main functions for downloading records, filtering data, and updating the local database.
+  contents:
+  - baixar_desastres
+  - baixar_s2id
+  - atualizar_base_desastres
+  - verificar_fontes
+
+- title: Local cache
+  desc: Where data are stored (Parquet queried via DuckDB) and the status of the database.
+  contents:
+  - diretorio_cache
+  - info_base_desastres
+  - ultima_atualizacao
+  - limpar_cache
+
+- title: Reading exported files
+  desc: Read files downloaded manually from the S2iD or Atlas Digital portals.
+  contents:
+  - ler_s2id
+  - ler_atlas
+
+- title: Filtering and cleaning data frames
+  desc: Filter, restrict by period, and clean a data.frame already loaded into memory.
+  contents:
+  - filtrar_desastres_df
+  - filtrar_periodo_df
+  - preparar_microdados_s2id
+
+- title: COBRADE classification
+  desc: Reference table of disaster types used in filters.
+  contents:
+  - listar_tipos_desastre
+  - listar_tipos_desastres
+
+- title: Location
+  contents:
+  - centroides_municipios
+
+articles:
+- title: Articles
+  navbar: ~
+  desc: Complete usage examples.
+  contents:
+  - enchentes_rs_2024

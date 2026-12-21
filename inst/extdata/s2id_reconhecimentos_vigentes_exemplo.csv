@@ -1,0 +1,11 @@
+S2iD - Sistema Integrado de Informações sobre Desastres (arquivo ilustrativo)
+ARQUIVO ILUSTRATIVO DO PACOTE desastresR - REGISTROS FICTICIOS - NAO SAO DADOS OFICIAIS DO S2iD
+"Relatório Gerencial - Reconhecimentos vigentes; Período: 01/01/2022 até 31/12/2024"
+
+UF;Município;COBRADE;Situação;Data de Ocorrência;Data da Vigência
+RS;Bagé;14110 - Estiagem;SE;10/02/2024;20/02/2024
+RS;Sant'Ana do Livramento;14110 - Estiagem;SE;20/01/2024;30/01/2024
+PE;Petrolina;14120 - Seca;SE;01/04/2024;15/04/2024
+
+"Total de municípios;3"
+"Total de registros;3"

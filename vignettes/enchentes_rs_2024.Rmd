@@ -1,0 +1,141 @@
+---
+title: "2024 floods in Rio Grande do Sul: aggregating by municipality and month"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+    toc_depth: 2
+vignette: >
+  %\VignetteIndexEntry{2024 floods in Rio Grande do Sul: aggregating by municipality and month}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 8, fig.height = 5)
+options(desastresR.verbose = FALSE)
+```
+
+# Introduction
+
+In May 2024, heavy rainfall caused floods across much of Rio Grande do Sul. This example shows how to use `desastresR` to obtain records for these events, filter them, and aggregate them by municipality and month.
+
+**The numbers shown here use the package's sample files (`inst/extdata/`), whose records are fictional** (only their format matches S2iD). With actual files exported from the portal, the code is the same.
+
+## 1. Obtain the data
+
+The most reliable way is to export the report from the portal and pass it to the package. The steps are described in the README; in summary:
+
+1. Open <https://s2id.mi.gov.br/paginas/relatorios/> in your browser.
+2. Under "Relatório Gerencial - Danos informados" ("Reported damages" report), enter the period (for example, 01/01/2024 to 12/31/2024; each query covers up to 365 days) and click "Export CSV".
+3. Save the file and pass its path in `arquivos`.
+
+With access from Brazil, `baixar_desastres()` tries to download the data automatically and stores it in a local cache (Parquet queried via DuckDB). Here, we use the sample file:
+
+```{r ler}
+library(desastresR)
+library(dplyr, warn.conflicts = FALSE)
+
+arq <- system.file("extdata", "s2id_danos_informados_exemplo.csv", package = "desastresR")
+cache <- tempfile("cache_desastresR")
+```
+
+## 2. Filter the 2024 RS hydrological events
+
+The `tipo` filter accepts the keyword `"enchente"`, which includes Floods, Flash floods, and Urban flooding (COBRADE subgroup 12). You can also request the official code, `"1.2"`, which refers to the same subgroup:
+
+```{r filtrar}
+rs2024 <- baixar_desastres(
+  data_inicio = "2024-01-01",
+  data_fim = "2024-12-31",
+  uf = "RS",
+  tipo = "enchente",
+  arquivos = arq,
+  cache_dir = cache
+)
+nrow(rs2024)
+head(select(rs2024, cod_ibge, municipio, uf, tipo_desastre, data_evento, situacao, afetados), 6)
+```
+
+The second call uses the cache and does not reread the file:
+
+```{r cache}
+rs2024 <- baixar_desastres("2024-01-01", "2024-12-31", uf = "RS", tipo = "enchente",
+                           cache_dir = cache, atualizar = "nunca")
+```
+
+## 3. Location
+
+S2iD reports do not provide coordinates. The package uses the municipality centroid from IBGE, obtained through `geobr`, and marks this in the `origem_coordenada` column:
+
+```{r coordenadas}
+table(rs2024$origem_coordenada)
+summary(rs2024[, c("longitude", "latitude")])
+```
+
+With `formato = "sf"`, the result is returned as points in SIRGAS 2000 (EPSG:4674), ready for mapping:
+
+```{r sf}
+pts <- baixar_desastres("2024-01-01", "2024-12-31", uf = "RS", tipo = "enchente",
+                        cache_dir = cache, atualizar = "nunca", formato = "sf")
+class(pts)
+```
+
+## 4. Aggregate by municipality and month
+
+Each row represents one event recorded for a municipality. To count events, affected people, and losses by municipality-month:
+
+```{r agregar}
+mun_mes <- rs2024 |>
+  mutate(mes = as.Date(format(data_evento, "%Y-%m-01"))) |>
+  group_by(municipio, uf, mes) |>
+  summarise(
+    n_ocorrencias = n(),
+    afetados = sum(afetados, na.rm = TRUE),
+    mortos = sum(mortos, na.rm = TRUE),
+    desalojados = sum(desalojados, na.rm = TRUE),
+    prejuizo_privado = sum(prejuizo_privado, na.rm = TRUE),
+    prejuizo_publico = sum(prejuizo_publico, na.rm = TRUE),
+    tipos = paste(sort(unique(tipo_desastre)), collapse = "; "),
+    .groups = "drop"
+  )
+nrow(mun_mes)
+head(arrange(mun_mes, desc(afetados)), 8)
+```
+
+If you want a table containing every municipality-month pair, including those with no records, complete the pairs with `tidyr::complete()`:
+
+```{r completa}
+mun_mes_completo <- mun_mes |>
+  select(municipio, uf, mes) |>
+  tidyr::complete(municipio, mes = seq(as.Date("2024-05-01"), as.Date("2024-06-01"), by = "month")) |>
+  left_join(mun_mes, by = c("municipio", "uf", "mes")) |>
+  mutate(n_ocorrencias = tidyr::replace_na(n_ocorrencias, 0L))
+nrow(mun_mes_completo)
+```
+
+## 5. Visualize
+
+```{r grafico, fig.cap = "Affected people by municipality and month of the event (fictional sample data)."}
+library(ggplot2)
+ggplot(mun_mes, aes(mes, municipio, fill = afetados)) +
+  geom_tile(color = "white") +
+  scale_fill_viridis_c(trans = "log10", na.value = "grey90") +
+  scale_x_date(date_labels = "%b/%Y", date_breaks = "1 month") +
+  labs(x = NULL, y = NULL, fill = "Afetados",
+       title = "People affected by flooding, by municipality and month (RS, 2024)") +
+  theme_minimal(base_size = 9) +
+  theme(axis.text.y = element_text(size = 6))
+```
+
+## 6. Export
+
+The result is a `tibble`, so it can be saved as CSV, RDS, or Parquet:
+
+```{r exportar, eval = FALSE}
+write.csv(mun_mes, "enchentes_rs_2024_municipio_mes.csv", row.names = FALSE, fileEncoding = "UTF-8")
+sf::st_write(pts, "enchentes_rs_2024.gpkg")
+```
+
+## Important limitation
+
+S2iD only records events with a **request for federal recognition** (state of emergency or state of public calamity). Affected municipalities that did not request recognition, or whose request has not yet been recorded, do not appear in the database. **Absence of a record does not mean absence of an event.** For older periods, the Atlas Digital database (since 1991) can be used as a supplement, with `fonte = "atlas"` and `arquivos = ...`.

@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+title: "desastresR: download, standardization, and filtering of disaster records in Brazil (S2iD and Atlas Digital)"
+message: >-
+  If you use desastresR in published work, please cite it as follows.
+type: software
+authors:
+  - family-names: Tassinari
+    given-names: Wagner
+    email: wagner.tassinari@ufrrj.br
+    affiliation: Universidade Federal Rural do Rio de Janeiro (UFRRJ)
+    orcid: "https://orcid.org/0000-0002-3799-1261"
+repository-code: "https://github.com/wtassinari/desastresR"
+url: "https://wtassinari.github.io/desastresR"
+abstract: >-
+  R package that downloads disaster records in Brazil from the Integrated System
+  of Information on Disasters (S2iD) of the National Civil Defense and the
+  Brazilian Digital Atlas of Disasters (Atlas Digital), standardizes the records,
+  stores them in a local cache (Parquet queried via DuckDB), and filters by
+  period, state, municipality, and disaster type (COBRADE classification). The
+  location of each record is given by the municipality centroid (IBGE, via
+  geobr), indicated in a separate column.
+keywords:
+  - R
+  - disasters
+  - S2iD
+  - COBRADE
+  - civil defense
+  - Brazil
+  - epidemiology
+  - open data
+license: MIT
+version: 0.2.0
+date-released: 2026-12-18

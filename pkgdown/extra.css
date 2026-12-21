@@ -1,0 +1,6 @@
+/* In the README, the logo is displayed on the right (height="139") for GitHub.
+   On the pkgdown site, the logo already appears in the header on every page,
+   so we hide the README copy to avoid displaying it twice. */
+img[src$="figures/logo.png"] {
+  display: none;
+}

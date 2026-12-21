@@ -1,0 +1,50 @@
+Package: desastresR
+Title: Download and Filtering of Brazilian Disaster Records (S2iD and Digital Atlas)
+Version: 0.2.0
+Authors@R:
+    person("Wagner", "Tassinari",
+           email = "wagner.tassinari@ufrrj.br",
+           role = c("aut", "cre", "cph"),
+           comment = c(ORCID = "0000-0002-3799-1261"))
+Description: Download, standardization, and filtering of Brazilian disaster records,
+    with location by municipality. The primary source is the Integrated System of
+    Information on Disasters (S2iD) from National Civil Defense (Sedec/MIDR), and the
+    complementary source is the Brazilian Digital Atlas of Disasters (Atlas Digital).
+    Data are stored in a local cache (Parquet queried via DuckDB), can be filtered by
+    period, state (UF), municipality, and disaster type (COBRADE classification), and are
+    returned as a tibble or as a spatial object ('sf'), with municipality centroid
+    coordinates obtained from the 'geobr' package when the source does not provide
+    coordinates.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Depends:
+    R (>= 4.0)
+Imports:
+    DBI,
+    duckdb,
+    geobr,
+    httr2,
+    methods,
+    readxl,
+    rvest,
+    xml2,
+    sf,
+    tibble,
+    tools,
+    utils
+Suggests:
+    dplyr,
+    ggplot2,
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0),
+    tidyr
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+URL: https://wtassinari.github.io/desastresR,
+    https://github.com/wtassinari/desastresR
+BugReports: https://github.com/wtassinari/desastresR/issues
+Config/Needs/website: r-lib/pkgdown
+Language: pt-BR
+Config/roxygen2/version: 8.1.2

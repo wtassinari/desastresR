@@ -1,0 +1,14 @@
+## How to cite desastresR: run citation("desastresR") in R.
+
+bibentry(
+  bibtype = "Manual",
+  title   = "desastresR: download, standardization, and filtering of disaster records in Brazil (S2iD and Atlas Digital)",
+  author  = person("Wagner", "Tassinari", email = "wagner.tassinari@ufrrj.br",
+                   comment = c(ORCID = "0000-0002-3799-1261")),
+  year    = "2026",
+  note    = "R package, version 0.2.0",
+  url     = "https://github.com/wtassinari/desastresR",
+  textVersion = paste("Tassinari, W. (2026). desastresR: download, standardization, and filtering of",
+                      "disaster records in Brazil (S2iD and Atlas Digital). R package,",
+                      "version 0.2.0. https://github.com/wtassinari/desastresR")
+)
