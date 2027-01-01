@@ -1,19 +1,19 @@
 
 # desastresR
 
-<img src="man/figures/logo.png" align="right" width="180" alt="" />
+<img src="man/figures/sticker_desastresR.png" align="right" width="180" alt="sticker do pacote desastresR" />
 
 <!-- badges: start -->
-
-[![R-CMD-check](https://github.com/wtassinari/desastresR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/wtassinari/desastresR/actions/workflows/R-CMD-check.yaml)
-[![pkgdown](https://github.com/wtassinari/desastresR/actions/workflows/pkgdown.yaml/badge.svg)](https://wtassinari.github.io/desastresR/)
+[![R-CMD-check](https://github.com/wtassinari/desastresR/actions/workflows/R-CMD-check.yml/badge.svg)](https://github.com/wtassinari/desastresR/actions/workflows/R-CMD-check.yml)
+[![pkgdown](https://img.shields.io/badge/docs-pkgdown-blue.svg)](https://wtassinari.github.io/desastresR/)
 [![Version](https://img.shields.io/github/v/release/wtassinari/desastresR?include_prereleases&label=Version&color=blue)](https://github.com/wtassinari/desastresR/releases)
-[![License:%20MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Status:%20experimental](https://www.r-pkg.org/badges/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- Zenodo DOI: after publishing the first release and connecting the repository to Zenodo,
      replace 10.5281/zenodo.XXXXXXX with your DOI and uncomment the two lines below.
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
---> <!-- badges: end -->
+-->
+<!-- badges: end -->
 
 **Full documentation:** <https://wtassinari.github.io/desastresR/>
 
