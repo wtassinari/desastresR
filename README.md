@@ -1,10 +1,10 @@
 
 # desastresR
 
-<img src="man/figures/sticker_desastresR.png" align="right" width="180" alt="sticker do pacote desastresR" />
+<img src="man/figures/logo.png" align="right" width="180" alt="sticker do pacote desastresR" />
 
 <!-- badges: start -->
-[![R-CMD-check](https://github.com/wtassinari/desastresR/actions/workflows/R-CMD-check.yml/badge.svg)](https://github.com/wtassinari/desastresR/actions/workflows/R-CMD-check.yml)
+[![R-CMD-check](https://img.shields.io/badge/R--CMD--check-pending-lightgrey.svg)](https://github.com/wtassinari/desastresR/actions)
 [![pkgdown](https://img.shields.io/badge/docs-pkgdown-blue.svg)](https://wtassinari.github.io/desastresR/)
 [![Version](https://img.shields.io/github/v/release/wtassinari/desastresR?include_prereleases&label=Version&color=blue)](https://github.com/wtassinari/desastresR/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
