@@ -17,7 +17,7 @@
 
 > **Full documentation:** [https://wtassinari.github.io/desastresR/](https://wtassinari.github.io/desastresR/)
 
-`desastresR` makes it easy to access, clean, and analyze official disaster records in Brazil at the municipality level. Built with the same philosophy as [`queimadasR`](https://github.com/wtassinari/queimadasR), it combines straightforward functions in Portuguese with fast local storage so you can spend less time wrangling files and more time analyzing data
+`desastresR` makes it easy to access, clean, and analyze official disaster records in Brazil at the municipality level. Built with the same philosophy as [`queimadasR`](https://github.com/wtassinari/queimadasR), it combines simple functions with fast local storage, so you can spend less time managing files and more time on data analysis.
 
 ### Why use `desastresR`?
 
@@ -57,27 +57,6 @@ rs <- baixar_desastres(data_inicio = "2024-05-01", data_fim = "2024-06-30",
 # municipality by name (accents and case do not matter) or by IBGE code
 encantado <- baixar_desastres("2024-05-01", "2024-12-31", municipio = c("Encantado", "4306809"))
 
-# spatial points (SIRGAS 2000)
-pontos <- baixar_desastres("2024-05-01", "2024-05-31", uf = "RS", formato = "sf")
-
-# update the cache and view the date of the last update
-atualizar_base_desastres("2023-01-01", "2024-12-31")
-ultima_atualizacao()
-
-# filters by COBRADE classification level
-hidro <- baixar_desastres("2024-01-01", "2024-12-31", uf = "RJ", grupo = "Hidrológico")
-g121  <- baixar_desastres("2024-05-01", "2024-09-30", uf = c("RJ", "SP"), cod_cobrade = "12100")
-ofic  <- baixar_desastres("2024-01-01", "2024-09-30", cod_cobrade_oficial = "1.2.1.0.0")
-petr  <- baixar_desastres("2022-01-01", "2024-12-31", uf = "RJ", municipio = "Petrópolis",
-                          categoria = "Natural", subgrupo = "Movimento de massa")
-
-# ignore the cache or force a new download
-sem_cache <- baixar_desastres("2024-01-01", "2024-09-30", uf = "RJ", usar_cache = FALSE)
-novo      <- baixar_desastres("2024-01-01", "2024-09-30", uf = "RJ", sobrescrever = TRUE)
-
-# disaster types (COBRADE) accepted in the filter
-listar_tipos_desastre(grupo = "Hidrológico")
-listar_tipos_desastres()          # plural version; with a data.frame, lists the types present in it
 ```
 
 ### Accepted filters
@@ -125,6 +104,79 @@ the `origem_coordenada` column with `"centroide_municipio_geobr"`. If
 the source provided coordinates, they would have `"fonte"`. When the
 municipality cannot be identified, the coordinate remains `NA` and the
 package warns the user: it never invents a coordinate.
+
+
+## Disaster types
+
+Before filtering by disaster type, you can inspect the valid **COBRADE** values (Normative Instruction No. 1/2012) supported by the package or summarize what is already inside a loaded table:
+
+```r
+# List COBRADE disaster types accepted in a given group
+types <- listar_tipos_desastre(grupo = "Hidrológico")
+types
+
+# Plural version: lists all supported types, or the types (and counts) present in a data.frame
+all_types <- listar_tipos_desastres()
+all_types
+```
+
+## Source options
+
+Use `fonte` in `baixar_desastres()` to choose which official database to query (or combine both in a single call):
+
+```r
+# 1. S2iD only (default): recent events with federal recognition requests (since 2013)
+s2id_only <- baixar_desastres(
+  data_inicio = "2015-01-01",
+  data_fim    = "2024-12-31",
+  uf          = "RS",
+  fonte       = "s2id"
+)
+
+# 2. Atlas Digital only: consolidated historical series (since 1991)
+atlas_only <- baixar_desastres(
+  data_inicio = "2015-01-01",
+  data_fim    = "2024-12-31",
+  uf          = "RS",
+  fonte       = "atlas"
+)
+
+# 3. Both sources combined: merge S2iD and Atlas records in one table
+both_sources <- baixar_desastres(
+  data_inicio = "2015-01-01",
+  data_fim    = "2024-12-31",
+  uf          = "RS",
+  fonte       = c("atlas", "s2id")
+)
+```
+
+
+## Other examples
+
+```r
+# spatial points (SIRGAS 2000)
+pontos <- baixar_desastres("2024-05-01", "2024-05-31", uf = "RS", formato = "sf")
+
+# update the cache and view the date of the last update
+atualizar_base_desastres("2023-01-01", "2024-12-31")
+ultima_atualizacao()
+
+# filters by COBRADE classification level
+hidro <- baixar_desastres("2024-01-01", "2024-12-31", uf = "RJ", grupo = "Hidrológico")
+g121  <- baixar_desastres("2024-05-01", "2024-09-30", uf = c("RJ", "SP"), cod_cobrade = "12100")
+ofic  <- baixar_desastres("2024-01-01", "2024-09-30", cod_cobrade_oficial = "1.2.1.0.0")
+petr  <- baixar_desastres("2022-01-01", "2024-12-31", uf = "RJ", municipio = "Petrópolis",
+                          categoria = "Natural", subgrupo = "Movimento de massa")
+
+# ignore the cache or force a new download
+sem_cache <- baixar_desastres("2024-01-01", "2024-09-30", uf = "RJ", usar_cache = FALSE)
+novo      <- baixar_desastres("2024-01-01", "2024-09-30", uf = "RJ", sobrescrever = TRUE)
+
+# disaster types (COBRADE) accepted in the filter
+listar_tipos_desastre(grupo = "Hidrológico")
+listar_tipos_desastres()          # plural version; with a data.frame, lists the types present in it
+```
+
 
 ## Download: current status of the sources
 
