@@ -15,16 +15,16 @@
 -->
 <!-- badges: end -->
 
-> **Full documentation:** [https://wtassinari.github.io/desastresR/](https://wtassinari.github.io/desastresR/)[cite: 3, 5]
+> **Full documentation:** [https://wtassinari.github.io/desastresR/](https://wtassinari.github.io/desastresR/)
 
-`desastresR` makes it easy to access, clean, and analyze official disaster records in Brazil at the municipality level[cite: 3, 5]. Built with the same philosophy as [`queimadasR`](https://github.com/wtassinari/queimadasR), it combines straightforward functions in Portuguese with fast local storage so you can spend less time wrangling files and more time analyzing data[cite: 3, 5].
+`desastresR` makes it easy to access, clean, and analyze official disaster records in Brazil at the municipality level. Built with the same philosophy as [`queimadasR`](https://github.com/wtassinari/queimadasR), it combines straightforward functions in Portuguese with fast local storage so you can spend less time wrangling files and more time analyzing data
 
 ### Why use `desastresR`?
 
 * **Simple workflow:** Download, standardize, cache, and filter records in a single function call (`baixar_desastres()`).
 * **Flexible filtering:** Query by date range, state (`UF`), municipality (name or IBGE code), and disaster type using Brazil's official **COBRADE** classification.
 * **Fast local cache:** Stores downloaded data as **Parquet** files queried via **DuckDB**, avoiding repeated downloads.
-* **Analysis-ready output:** Returns clean data frames (`tibble`) or spatial objects (`sf`) ready for mapping and statistical modeling.[cite: 3, 5]
+* **Analysis-ready output:** Returns clean data frames (`tibble`) or spatial objects (`sf`) ready for mapping and statistical modeling.
 
 ### Data Sources
 
@@ -32,8 +32,9 @@ The package integrates two official public databases maintained by Brazil's Nati
 
 | Source | Description | Coverage | Role in Package |
 | :--- | :--- | :--- | :--- |
-| **S2iD** *(Integrated System of Information on Disasters)* | Official event records submitted with requests for federal recognition (State of Emergency / Public Calamity). | Since 2013 | Primary source |
-| **Brazilian Digital Atlas of Disasters** *(Atlas Digital, MDR)* | Consolidated historical database of disasters by municipality. | Since 1991 | Complementary source |[cite: 3, 4, 5]
+| [**S2iD**](https://s2id.mi.gov.br/) *(Integrated System of Information on Disasters)* | Official event records submitted with requests for federal recognition (State of Emergency / Public Calamity). | Since 2013 | Primary source |
+| [**Brazilian Digital Atlas of Disasters**](https://atlasdigital.mdr.gov.br/) *(Atlas Digital, MDR)* | Consolidated historical database of disasters by municipality. | Since 1991 | Complementary source |
+
 ## Installation
 
 ``` r
